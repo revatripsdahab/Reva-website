@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reva Trips – دهب</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --red:#FE3A00;--red-light:#fff2ee;--red-dark:#cc2e00;
+    --text:#1a1a1a;--muted:#666;--border:#e5e5e5;--bg:#fff;--surface:#f8f8f6;
+    --radius:12px;--radius-sm:8px;
+  }
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--text);background:var(--bg);direction:rtl;text-align:right}
+  a{text-decoration:none;color:inherit}
+
+  /* NAV */
+  nav{background:var(--bg);border-bottom:1px solid var(--border);padding:0 5%;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-size:22px;font-weight:700;color:var(--red)}
+  .logo span{color:var(--text);font-weight:400;font-size:14px;margin-right:6px}
+  nav ul{display:flex;gap:24px;list-style:none}
+  nav ul li a{font-size:14px;color:var(--muted);transition:color .2s}
+  nav ul li a:hover{color:var(--red)}
+  .nav-cta{background:var(--red);color:#fff;padding:8px 18px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+
+  /* URGENCY BAR */
+  .urgency-bar{background:var(--red);color:#fff;text-align:center;padding:10px;font-size:13px;font-weight:600;letter-spacing:.3px}
+  .urgency-bar span{opacity:.8;margin:0 12px}
+
+  /* HERO */
+  .hero{background:linear-gradient(160deg,#fff8f6 0%,#fff 60%);padding:70px 5% 60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .hero-badge{display:inline-block;background:var(--red-light);color:var(--red);font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:18px;border:1px solid #ffd0c0}
+  .hero h1{font-size:38px;font-weight:800;line-height:1.25;color:var(--text);margin-bottom:14px}
+  .hero h1 em{color:var(--red);font-style:normal}
+  .hero p{font-size:17px;color:var(--muted);margin-bottom:28px;line-height:1.7}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:var(--red);color:#fff;padding:14px 28px;border-radius:30px;font-size:16px;font-weight:700;cursor:pointer;border:none;transition:background .2s,transform .1s}
+  .btn-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+  .btn-secondary{background:#fff;color:var(--red);padding:14px 28px;border-radius:30px;font-size:16px;font-weight:700;cursor:pointer;border:2px solid var(--red)}
+  .hero-visual{background:var(--surface);border-radius:20px;padding:28px;border:1px solid var(--border)}
+  .quick-book h3{font-size:16px;margin-bottom:16px;font-weight:700}
+  .quick-book input{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:15px;margin-bottom:12px;font-family:inherit;outline:none;direction:rtl}
+  .quick-book input:focus{border-color:var(--red)}
+  .quick-book .btn-primary{width:100%;font-size:15px;padding:13px}
+  .trust-row{display:flex;gap:16px;margin-top:16px}
+  .trust-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .trust-dot{width:6px;height:6px;background:#22c55e;border-radius:50%}
+
+  /* STATS */
+  .stats{background:var(--red);padding:40px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .stat-item .num{font-size:32px;font-weight:800;color:#fff}
+  .stat-item .lbl{font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
+
+  /* SECTION BASE */
+  section{padding:60px 5%}
+  .section-tag{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.8px;margin-bottom:10px}
+  .section-title{font-size:28px;font-weight:800;margin-bottom:8px}
+  .section-sub{font-size:16px;color:var(--muted);margin-bottom:36px}
+
+  /* WHY US */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .why-card{background:var(--surface);border-radius:var(--radius);padding:24px;border:1px solid var(--border)}
+  .why-icon{width:44px;height:44px;background:var(--red-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+  .why-card h4{font-size:15px;font-weight:700;margin-bottom:6px}
+  .why-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+  /* EXPERIENCES */
+  .exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .exp-card{border-radius:var(--radius);overflow:hidden;position:relative;height:200px;cursor:pointer;border:1px solid var(--border)}
+  .exp-bg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px}
+  .exp-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));padding:20px 14px 14px}
+  .exp-overlay h4{color:#fff;font-size:15px;font-weight:700}
+  .exp-overlay p{color:rgba(255,255,255,.8);font-size:12px}
+
+  /* STEPS */
+  .steps-row{display:flex;gap:0;position:relative}
+  .steps-row::before{content:'';position:absolute;top:28px;right:40px;left:40px;height:2px;background:var(--border);z-index:0}
+  .step-item{flex:1;text-align:center;position:relative;z-index:1}
+  .step-num{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .step-item h4{font-size:15px;font-weight:700;margin-bottom:6px}
+  .step-item p{font-size:13px;color:var(--muted)}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .testi-card{background:var(--surface);border-radius:var(--radius);padding:22px;border:1px solid var(--border)}
+  .testi-stars{color:#f59e0b;font-size:14px;margin-bottom:12px}
+  .testi-text{font-size:14px;line-height:1.7;color:var(--text);margin-bottom:16px}
+  .testi-author{display:flex;align-items:center;gap:10px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--red-light);color:var(--red);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .author-info .name{font-size:13px;font-weight:700}
+  .author-info .date{font-size:11px;color:var(--muted)}
+
+  /* HOTELS */
+  .hotels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .hotel-card{background:var(--surface);border-radius:var(--radius);padding:20px;border:1px solid var(--border);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .hotel-card:hover{border-color:var(--red)}
+  .hotel-card.selected{border-color:var(--red);background:var(--red-light)}
+  .hotel-stars{color:#f59e0b;font-size:12px;margin-bottom:4px}
+  .hotel-name{font-size:15px;font-weight:700;margin-bottom:4px}
+  .hotel-desc{font-size:12px;color:var(--muted)}
+  .hotel-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;float:left;margin-top:4px;transition:all .2s}
+  .hotel-card.selected .hotel-check{background:var(--red);border-color:var(--red);color:#fff;font-size:11px}
+
+  /* BOOKING FORM */
+  #booking{background:var(--surface);border-top:1px solid var(--border)}
+  .booking-wrap{max-width:700px;margin:0 auto}
+  .progress-bar{background:var(--border);border-radius:20px;height:6px;margin-bottom:30px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--red);border-radius:20px;transition:width .4s}
+  .step-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px}
+  .form-group input,.form-group select{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:15px;font-family:inherit;outline:none;background:#fff;direction:rtl}
+  .form-group input:focus,.form-group select:focus{border-color:var(--red)}
+  .form-btns{display:flex;gap:12px;margin-top:20px}
+  .btn-back{background:#fff;color:var(--muted);padding:13px 24px;border-radius:30px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid var(--border)}
+  .step-form{display:none}
+  .step-form.active{display:block}
+  .recommend-opt{border:2px dashed var(--border);border-radius:var(--radius);padding:18px;text-align:center;cursor:pointer;margin-top:12px;transition:border-color .2s}
+  .recommend-opt:hover,.recommend-opt.sel{border-color:var(--red);background:var(--red-light)}
+  .review-box{background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:20px}
+  .review-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .review-row:last-child{border-bottom:none}
+  .review-label{color:var(--muted)}
+  .review-val{font-weight:700}
+
+  /* FLOATING WA */
+  .wa-float{position:fixed;bottom:24px;left:24px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .wa-bubble{background:#25D366;color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(37,211,102,.4)}
+  .wa-bubble svg{width:28px;height:28px}
+  .wa-label{background:#fff;color:var(--text);font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;border:1px solid var(--border);white-space:nowrap}
+
+  /* FINAL CTA */
+  .final-cta{background:var(--red);padding:70px 5%;text-align:center;color:#fff}
+  .final-cta h2{font-size:34px;font-weight:800;margin-bottom:12px}
+  .final-cta p{font-size:17px;opacity:.85;margin-bottom:30px}
+  .btn-white{background:#fff;color:var(--red);padding:15px 36px;border-radius:30px;font-size:17px;font-weight:800;cursor:pointer;border:none}
+
+  /* CONFIRMATION */
+  #confirmation{display:none;text-align:center;padding:60px 5%}
+  .conf-icon{font-size:60px;margin-bottom:16px}
+  .conf-title{font-size:26px;font-weight:800;margin-bottom:10px}
+  .conf-sub{font-size:16px;color:var(--muted);margin-bottom:28px}
+  .wa-confirm-btn{background:#25D366;color:#fff;padding:15px 32px;border-radius:30px;font-size:16px;font-weight:700;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+  .conf-note{font-size:13px;color:var(--muted);margin-top:16px}
+
+  /* FOOTER */
+  footer{background:var(--text);color:rgba(255,255,255,.7);padding:40px 5%;text-align:center}
+  footer .logo-f{font-size:20px;font-weight:700;color:#fff;margin-bottom:8px}
+  footer p{font-size:13px}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .hero{grid-template-columns:1fr;padding:40px 5%}
+    .hero h1{font-size:26px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:1fr}
+    .exp-grid{grid-template-columns:1fr 1fr}
+    .testi-grid{grid-template-columns:1fr}
+    .hotels-grid{grid-template-columns:1fr 1fr}
+    .steps-row{flex-direction:column;gap:24px}
+    .steps-row::before{display:none}
+    nav ul{display:none}
+    .form-row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  ⚡ الأسعار بتتغير يوميًا — احجز دلوقتي
+  <span>|</span>
+  🔥 آخر 5 أماكن متاحة هذا الأسبوع
+  <span>|</span>
+  <span id="timer"></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Reva Trips <span>دهب، مصر</span></div>
+  <ul>
+    <li><a href="#why">ليه نحنا</a></li>
+    <li><a href="#experiences">التجارب</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+    <li><a href="#booking">احجز</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollToBooking()">احجز الآن</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">✦ رحلات دهب الداخلية</div>
+    <h1>احجز رحلتك إلى <em>دهب</em> بسهولة وفي دقائق</h1>
+    <p>اختار الفندق أو سيب الترشيح علينا — فريقنا جاهز يساعدك تلاقي أفضل تجربة بأنسب سعر.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToBooking()">احجز الآن</button>
+      <button class="btn-secondary" onclick="openWhatsApp('مرحبا، أريد معلومات عن رحلات دهب')">تكلم معانا على واتساب</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="quick-book">
+      <h3>ابدأ حجزك بسرعة</h3>
+      <input type="text" id="qName" placeholder="اسمك الكامل" />
+      <input type="tel" id="qPhone" placeholder="رقم الواتساب" />
+      <button class="btn-primary" onclick="quickStart()">ابدأ الحجز ←</button>
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-dot"></span> رد فوري</div>
+        <div class="trust-item"><span class="trust-dot"></span> بيانات آمنة 100%</div>
+        <div class="trust-item"><span class="trust-dot"></span> بدون دفع مقدم</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item"><div class="num">+1000</div><div class="lbl">عميل حجز معانا</div></div>
+  <div class="stat-item"><div class="num">5★</div><div class="lbl">متوسط التقييمات</div></div>
+  <div class="stat-item"><div class="num">&lt;2 دقيقة</div><div class="lbl">متوسط وقت الرد</div></div>
+  <div class="stat-item"><div class="num">100%</div><div class="lbl">شفافية في الأسعار</div></div>
+</div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-tag">ليه Reva Trips؟</div>
+  <div class="section-title">ليه العملاء بيثقوا فينا؟</div>
+  <div class="section-sub">مش بس وكالة سفر — أنت بتتعامل مع ناس عارفة دهب من جوه.</div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">💰</div><h4>أسعار محدثة يوميًا</h4><p>بنتابع أسعار الفنادق يوميًا عشان توصلك أفضل صفقة ممكنة.</p></div>
+    <div class="why-card"><div class="why-icon">🏨</div><h4>خبرة حقيقية في دهب</h4><p>عارفين كل فندق وكل منطقة — ترشيحاتنا مبنية على تجارب حقيقية.</p></div>
+    <div class="why-card"><div class="why-icon">💬</div><h4>دعم مباشر عبر واتساب</h4><p>فريقنا متاح طول اليوم للرد على أي سؤال قبل وبعد الحجز.</p></div>
+    <div class="why-card"><div class="why-icon">🎯</div><h4>ترشيحات ذكية</h4><p>قولنا ميزانيتك وتفضيلاتك وهنرشحلك أفضل اختيار بدون تعقيد.</p></div>
+    <div class="why-card"><div class="why-icon">🛡️</div><h4>بياناتك آمنة 100%</h4><p>بياناتك الشخصية محمية ولن يتم مشاركتها مع أي طرف ثالث.</p></div>
+    <div class="why-card"><div class="why-icon">✅</div><h4>تجربة مضمونة</h4><p>أكثر من 1000 عميل راضيين — سعادتك هي ضمانتنا.</p></div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div class="section-tag">تجارب دهب</div>
+  <div class="section-title">اكتشف أجمل تجارب دهب</div>
+  <div class="section-sub">من أعماق البحر لصحراء سيناء — دهب فيها لكل واحد حاجة.</div>
+  <div class="exp-grid">
+    <div class="exp-card" style="background:#e0f2fe">
+      <div class="exp-bg">🤿</div>
+      <div class="exp-overlay"><h4>Blue Hole</h4><p>أشهر نقطة غوص في العالم</p></div>
+    </div>
+    <div class="exp-card" style="background:#fef3c7">
+      <div class="exp-bg">🐪</div>
+      <div class="exp-overlay"><h4>Safari صحراوي</h4><p>جمال صحراء سيناء</p></div>
+    </div>
+    <div class="exp-card" style="background:#d1fae5">
+      <div class="exp-bg">🐠</div>
+      <div class="exp-overlay"><h4>Snorkeling</h4><p>شعاب مرجانية ملونة</p></div>
+    </div>
+    <div class="exp-card" style="background:#fce7f3">
+      <div class="exp-bg">🌅</div>
+      <div class="exp-overlay"><h4>رحلات استرخاء</h4><p>جلسات على البحر</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section>
+  <div class="section-tag">خطوات بسيطة</div>
+  <div class="section-title">الحجز سهل في 3 خطوات بس</div>
+  <div class="section-sub" style="margin-bottom:50px">مفيش تعقيد — بنمشي معاك خطوة خطوة.</div>
+  <div class="steps-row">
+    <div class="step-item">
+      <div class="step-num">١</div>
+      <h4>سجل بياناتك</h4>
+      <p>اسمك ورقم الواتساب وتاريخ السفر</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">٢</div>
+      <h4>اختار الفندق</h4>
+      <p>من قائمتنا أو خلينا نرشح ليك</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">٣</div>
+      <h4>أكد عبر واتساب</h4>
+      <p>بنكلمك فورًا لتأكيد كل التفاصيل</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div class="section-tag">آراء العملاء</div>
+  <div class="section-title">بيقولوا إيه عملاؤنا؟</div>
+  <div class="section-sub">أكثر من 1000 عميل جربوا Reva Trips.</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"الرحلة كانت أحسن من توقعاتي بمراحل. فريق Reva Trips رد على كل أسئلتي بسرعة وكان الفندق تمام جداً."</p>
+      <div class="testi-author">
+        <div class="avatar">أح</div>
+        <div class="author-info"><div class="name">أحمد محمود</div><div class="date">مارس 2025</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"أول مرة أروح دهب وكان تجربة لا تنسى. الترشيح كان دقيق جداً وحسيت إن الفريق عارف دهب كويس أوي."</p>
+      <div class="testi-author">
+        <div class="avatar">سر</div>
+        <div class="author-info"><div class="name">سارة علي</div><div class="date">فبراير 2025</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"سهولة الحجز مش طبيعية! في دقيقتين خلصت كل حاجة وجاتلي رسالة تأكيد على الواتساب على طول."</p>
+      <div class="testi-author">
+        <div class="avatar">مك</div>
+        <div class="author-info"><div class="name">محمد كريم</div><div class="date">أبريل 2025</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section id="booking">
+  <div class="booking-wrap">
+    <div class="section-tag">الحجز</div>
+    <div class="section-title">احجز رحلتك الآن</div>
+    <div class="section-sub">الحجز بيكتمل عبر الواتساب بعد التأكيد — مفيش دفع مقدم.</div>
+
+    <div class="step-label">
+      <span id="stepLbl">الخطوة 1 من 3: بياناتك</span>
+      <span id="stepPct">33%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:33%"></div></div>
+
+    <!-- STEP 1 -->
+    <div class="step-form active" id="s1">
+      <div class="form-row">
+        <div class="form-group"><label>الاسم الكامل</label><input type="text" id="name" placeholder="اسمك بالكامل" /></div>
+        <div class="form-group"><label>رقم الواتساب</label><input type="tel" id="phone" placeholder="01xxxxxxxxx" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>تاريخ السفر</label><input type="date" id="date" /></div>
+        <div class="form-group"><label>عدد الأشخاص</label>
+          <select id="people">
+            <option value="">اختار</option>
+            <option>1 شخص</option><option>2 شخص</option><option>3 أشخاص</option>
+            <option>4 أشخاص</option><option>5+ أشخاص</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-btns">
+        <button class="btn-primary" onclick="goStep(2)">التالي ←</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-form" id="s2">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:20px">اختار الفندق المناسب ليك أو خلينا نرشحلك:</p>
+      <div class="hotels-grid" id="hotelsGrid">
+        <div class="hotel-card" onclick="selectHotel(this,'فندق مونيكا')">
+          <div class="hotel-check" id="hc0"></div>
+          <div class="hotel-stars">★★★★</div>
+          <div class="hotel-name">فندق مونيكا</div>
+          <div class="hotel-desc">موقع مميز قريب من البحر</div>
+        </div>
+        <div class="hotel-card" onclick="selectHotel(this,'فندق دولفينا')">
+          <div class="hotel-check" id="hc1"></div>
+          <div class="hotel-stars">★★★★</div>
+          <div class="hotel-name">فندق دولفينا</div>
+          <div class="hotel-desc">هادي ومريح للعائلات</div>
+        </div>
+        <div class="hotel-card" onclick="selectHotel(this,'كامب برونتو')">
+          <div class="hotel-check" id="hc2"></div>
+          <div class="hotel-stars">★★★</div>
+          <div class="hotel-name">كامب برونتو</div>
+          <div class="hotel-desc">تجربة مميزة قريبة من الطبيعة</div>
+        </div>
+        <div class="hotel-card" onclick="selectHotel(this,'كامب غزالة')">
+          <div class="hotel-check" id="hc3"></div>
+          <div class="hotel-stars">★★★</div>
+          <div class="hotel-name">كامب غزالة</div>
+          <div class="hotel-desc">جو بدوي أصيل</div>
+        </div>
+        <div class="hotel-card" onclick="selectHotel(this,'فندق كارمين')">
+          <div class="hotel-check" id="hc4"></div>
+          <div class="hotel-stars">★★★★</div>
+          <div class="hotel-name">فندق كارمين</div>
+          <div class="hotel-desc">فاخر بإطلالة رائعة</div>
+        </div>
+        <div class="hotel-card" onclick="selectHotel(this,'فندق شارك هاوس')">
+          <div class="hotel-check" id="hc5"></div>
+          <div class="hotel-stars">★★★★</div>
+          <div class="hotel-name">فندق شارك هاوس</div>
+          <div class="hotel-desc">مفضل عند الغواصين</div>
+        </div>
+      </div>
+      <div class="recommend-opt" id="recOpt" onclick="selectHotel(this,'ترشيح من الشركة')">
+        🎯 <strong>مش عارف أختار؟</strong> — خلينا نرشحلك الأنسب حسب ميزانيتك وتفضيلاتك
+      </div>
+      <div class="form-btns">
+        <button class="btn-back" onclick="goStep(1)">→ رجوع</button>
+        <button class="btn-primary" onclick="goStep(3)">التالي ←</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-form" id="s3">
+      <div class="review-box">
+        <div class="review-row"><span class="review-label">الاسم</span><span class="review-val" id="rv-name">—</span></div>
+        <div class="review-row"><span class="review-label">الواتساب</span><span class="review-val" id="rv-phone">—</span></div>
+        <div class="review-row"><span class="review-label">تاريخ السفر</span><span class="review-val" id="rv-date">—</span></div>
+        <div class="review-row"><span class="review-label">عدد الأشخاص</span><span class="review-val" id="rv-people">—</span></div>
+        <div class="review-row"><span class="review-label">الفندق</span><span class="review-val" id="rv-hotel">—</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:14px;line-height:1.6">
+        ✅ بعد الضغط على تأكيد، هيفتح لك واتساب وفريقنا هيتواصل معاك لإتمام الحجز.<br>
+        🔒 الحجز لا يُعتبر مؤكداً إلا بعد التأكيد عبر واتساب. الدفع بعد التأكيد فقط.
+      </p>
+      <div class="form-btns">
+        <button class="btn-back" onclick="goStep(2)">→ رجوع</button>
+        <button class="btn-primary" onclick="confirmBooking()" style="flex:1">تأكيد الطلب وفتح واتساب ✓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRMATION -->
+<div id="confirmation">
+  <div class="conf-icon">✅</div>
+  <div class="conf-title">تم استلام طلبك بنجاح!</div>
+  <div class="conf-sub">فريق Reva Trips هيتواصل معاك على الواتساب في أقرب وقت لتأكيد كل تفاصيل الرحلة.</div>
+  <button class="wa-confirm-btn" onclick="openWhatsAppFinal()">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.555 4.122 1.524 5.855L0 24l6.29-1.503A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.651-.516-5.17-1.415l-.371-.218-3.734.892.931-3.626-.24-.383A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    تأكيد عبر واتساب الآن
+  </button>
+  <div class="conf-note">الحجز غير مؤكد إلا بعد التواصل عبر واتساب — الدفع بعد التأكيد فقط.</div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2>جاهز تحجز رحلتك؟</h2>
+  <p>انضم لأكثر من 1000 عميل سافروا مع Reva Trips واكتشفوا جمال دهب</p>
+  <button class="btn-white" onclick="scrollToBooking()">احجز الآن</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-f">Reva Trips</div>
+  <p>رحلات دهب الداخلية | دهب، جنوب سيناء، مصر</p>
+  <p style="margin-top:8px">واتساب: 01040950571 | جميع الحقوق محفوظة 2025</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <div class="wa-label">متاحين الآن للرد 🟢</div>
+  <div class="wa-bubble" onclick="openWhatsApp('مرحبا، أريد الاستفسار عن رحلات دهب')">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.555 4.122 1.524 5.855L0 24l6.29-1.503A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.651-.516-5.17-1.415l-.371-.218-3.734.892.931-3.626-.24-.383A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  </div>
+</div>
+
+<script>
+var selectedHotel = '';
+var waFinalMsg = '';
+
+// Urgency countdown (3 days)
+function updateTimer(){
+  var t = new Date();
+  var end = new Date(t);
+  end.setHours(23,59,59,0);
+  var diff = Math.max(0, end - t);
+  var h = Math.floor(diff/3600000);
+  var m = Math.floor((diff%3600000)/60000);
+  var s = Math.floor((diff%60000)/1000);
+  document.getElementById('timer').textContent = 'ينتهي العرض في: ' + pad(h)+':'+pad(m)+':'+pad(s);
+}
+function pad(n){return n<10?'0'+n:n}
+setInterval(updateTimer,1000); updateTimer();
+
+function scrollToBooking(){
+  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+
+function quickStart(){
+  var n = document.getElementById('qName').value.trim();
+  var p = document.getElementById('qPhone').value.trim();
+  if(n) document.getElementById('name').value = n;
+  if(p) document.getElementById('phone').value = p;
+  scrollToBooking();
+}
+
+function goStep(n){
+  ['s1','s2','s3'].forEach(function(id,i){
+    document.getElementById(id).classList.toggle('active', i+1===n);
+  });
+  var labels = ['الخطوة 1 من 3: بياناتك','الخطوة 2 من 3: اختيار الفندق','الخطوة 3 من 3: مراجعة وتأكيد'];
+  var pcts = ['33%','66%','100%'];
+  document.getElementById('stepLbl').textContent = labels[n-1];
+  document.getElementById('stepPct').textContent = pcts[n-1];
+  document.getElementById('progressFill').style.width = pcts[n-1];
+  if(n===3){
+    document.getElementById('rv-name').textContent = document.getElementById('name').value || '—';
+    document.getElementById('rv-phone').textContent = document.getElementById('phone').value || '—';
+    document.getElementById('rv-date').textContent = document.getElementById('date').value || '—';
+    document.getElementById('rv-people').textContent = document.getElementById('people').value || '—';
+    document.getElementById('rv-hotel').textContent = selectedHotel || '— لم يتم الاختيار';
+  }
+  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+
+function selectHotel(el, name){
+  document.querySelectorAll('.hotel-card').forEach(function(c){c.classList.remove('selected'); c.querySelector('.hotel-check').textContent='';});
+  document.getElementById('recOpt').classList.remove('sel');
+  selectedHotel = name;
+  if(el.classList.contains('recommend-opt')){
+    el.classList.add('sel');
+  } else {
+    el.classList.add('selected');
+    el.querySelector('.hotel-check').textContent='✓';
+  }
+}
+
+function openWhatsApp(msg){
+  var url = 'https://wa.me/201040950571?text=' + encodeURIComponent(msg);
+  window.open(url,'_blank');
+}
+
+function confirmBooking(){
+  var n = document.getElementById('name').value || '—';
+  var p = document.getElementById('phone').value || '—';
+  var d = document.getElementById('date').value || '—';
+  var pp = document.getElementById('people').value || '—';
+  waFinalMsg = 'مرحبا، أريد تأكيد الحجز في دهب\nالاسم: '+n+'\nعدد الأفراد: '+pp+'\nالتاريخ: '+d+'\nالفندق: '+(selectedHotel||'ترشيح من الشركة');
+  document.getElementById('booking').style.display='none';
+  document.getElementById('confirmation').style.display='block';
+  document.getElementById('confirmation').scrollIntoView({behavior:'smooth'});
+  openWhatsApp(waFinalMsg);
+}
+
+function openWhatsAppFinal(){
+  openWhatsApp(waFinalMsg || 'مرحبا، أريد تأكيد حجزي في دهب');
+}
+</script>
+</body>
+</html>
